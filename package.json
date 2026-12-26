@@ -1,0 +1,70 @@
+{
+  "name": "magpie-pirten-continuation",
+  "version": "0.3.0",
+  "description": "Magpie gateway middleware, managed loopback relay, and monitoring page for continuing Pirten Responses conversations past 100 turns/calls (Codex-hardened fork).",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "magpie",
+    "magpie-plugin",
+    "pirten",
+    "codex",
+    "middleware",
+    "responses",
+    "relay"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Suzuranwwww/magpie-pirten-continuation.git"
+  },
+  "homepage": "https://github.com/Suzuranwwww/magpie-pirten-continuation",
+  "main": "./service.mjs",
+  "bin": {
+    "pirten-relay": "./bin/pirten-relay.mjs"
+  },
+  "files": [
+    "pirten-continuation.middleware.js",
+    "service.mjs",
+    "bin",
+    "lib",
+    "page",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "magpie": {
+    "name": "Pirten Continuation",
+    "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSI+PHJlY3Qgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiByeD0iNS41IiBmaWxsPSIjMjU2M2ViIi8+PGcgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzIDMpIHNjYWxlKDAuNzUpIj48cGF0aCBkPSJNMTcgMmw0IDQtNCA0Ii8+PHBhdGggZD0iTTMgMTF2LTFhNCA0IDAgMCAxIDQtNGgxNCIvPjxwYXRoIGQ9Ik03IDIybC00LTQgNC00Ii8+PHBhdGggZD0iTTIxIDEzdjFhNCA0IDAgMCAxLTQgNEgzIi8+PHJlY3QgeD0iOC41IiB5PSI5IiB3aWR0aD0iNyIgaGVpZ2h0PSI2IiByeD0iMS41Ii8+PC9nPjwvc3ZnPg==",
+    "middleware": "./pirten-continuation.middleware.js",
+    "page": {
+      "title": "Pirten Continuation",
+      "titles": {
+        "zh": "Pirten 接续",
+        "zh-TW": "Pirten 接續"
+      },
+      "file": "page/index.html",
+      "icon": "page/icon.svg"
+    },
+    "options": {
+      "enabled": true,
+      "triggerTurns": 80,
+      "maxRetainedTurns": 14,
+      "rotateEvery": 90,
+      "port": 18886,
+      "visionMode": "cache",
+      "upstreamBase": "https://free.pirten.com/v1",
+      "rotatePromptCacheKey": false,
+      "stripContinuationFields": true,
+      "fixedStrideAnchor": true,
+      "crossNoticeDeveloperBarriers": true,
+      "foldPreBarrierSegments": true,
+      "stripArchivedEncryptedContent": true
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node --check pirten-continuation.middleware.js && node --check service.mjs && node --check bin/pirten-relay.mjs && node --check lib/errors.mjs && node --check lib/relay.mjs && node --check lib/media.mjs && node --check lib/status-snapshot.mjs && node --check page/app.js && node --check test/continuation.test.mjs && node --check test/codex-fold.test.mjs && node --check test/errors.test.mjs && node --check test/relay.test.mjs && node --check test/media.test.mjs && node --check test/snapshot.test.mjs",
+    "relay": "node ./bin/pirten-relay.mjs start"
+  }
+}
